@@ -8,7 +8,8 @@
     <title>Sedinam AI Face Detection</title>
 
     <!-- Connect the external stylesheet -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load the stylesheet from the public static directory -->
+<link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
@@ -22,6 +23,7 @@
     <!-- Main content -->
     <main class="container">
 
+        <!-- Welcome section -->
         <section class="welcome">
             <h1>Face Detection Dashboard</h1>
             <p>Welcome to your AI-powered face detection system. Upload an image to begin analysis.</p>
@@ -34,66 +36,73 @@
 
             <form action="/predict" method="POST" enctype="multipart/form-data">
 
-                
-<div class="upload-box" id="uploadBox">
-    <h3>Upload Your Image</h3>
-    <p>Choose an image containing the trained target.</p>
+                <div class="upload-box" id="uploadBox">
 
-<!-- Camera capture button -->
-<button type="button" id="openCameraButton">
-    Open Camera
-</button>
+                    <h3>Upload Your Image</h3>
+                    <p>Choose an image containing the trained target.</p>
 
-<!-- Live camera preview -->
-<div id="cameraContainer" style="display: none; margin: 20px 0;">
-    <video id="cameraPreview" autoplay playsinline
-           style="width: 100%; max-width: 500px; border-radius: 10px;">
-    </video>
+                    <!-- Camera capture button -->
+                    <button type="button" id="openCameraButton">
+                        Open Camera
+                    </button>
 
-    <br><br>
+                    <!-- Live camera preview -->
+                    <div id="cameraContainer" style="display: none; margin: 20px 0;">
 
-    <button type="button" id="captureButton">
-        Capture Photo
-    </button>
+                        <video
+                            id="cameraPreview"
+                            autoplay
+                            playsinline
+                            style="width: 100%; max-width: 500px; border-radius: 10px;"
+                        ></video>
 
-    <button type="button" id="closeCameraButton">
-        Close Camera
-    </button>
+                        <br><br>
 
-    <canvas id="cameraCanvas" style="display: none;"></canvas>
-</div>
+                        <button type="button" id="captureButton">
+                            Capture Photo
+                        </button>
 
-    <!-- Image selection -->
-    <input
-        type="file"
-        id="imageInput"
-        name="image"
-        accept="image/*"
-        required
-    >
+                        <button type="button" id="closeCameraButton">
+                            Close Camera
+                        </button>
 
-    <!-- Image preview -->
-    <div id="previewContainer" style="display: none; margin: 20px 0;">
-        <img
-            id="imagePreview"
-            src=""
-            alt="Selected image preview"
-            style="max-width: 100%; max-height: 300px; border-radius: 10px;"
-        >
+                        <canvas id="cameraCanvas" style="display: none;"></canvas>
 
-        <br><br>
+                    </div>
 
-        <button type="button" id="clearButton">
-            Clear Image
-        </button>
-    </div>
+                    <!-- Image selection -->
+                    <input
+                        type="file"
+                        id="imageInput"
+                        name="image"
+                        accept="image/*"
+                        required
+                    >
 
-    <!-- Detection button -->
-    <!-- Detection button -->
-<button type="submit" id="detectButton">
-    Run Face Detection
-</button>
-</div>
+                    <!-- Image preview -->
+                    <div id="previewContainer" style="display: none; margin: 20px 0;">
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Selected image preview"
+                            style="max-width: 100%; max-height: 300px; border-radius: 10px;"
+                        >
+
+                        <br><br>
+
+                        <button type="button" id="clearButton">
+                            Clear Image
+                        </button>
+
+                    </div>
+
+                    <!-- Detection button -->
+                    <button type="submit" id="detectButton">
+                        Run Face Detection
+                    </button>
+
+                </div>
 
             </form>
         </section>
@@ -105,6 +114,7 @@
 
             <h2>Detection Results</h2>
 
+            <!-- Detection statistics -->
             <div class="result-stats">
 
                 <div class="stat">
@@ -125,23 +135,31 @@
 
             </div>
 
+            <!-- Display the processed image directly from memory -->
             <img
-                src="{{ url_for('static', filename='uploads/' + result_image) }}"
+                src="data:image/jpeg;base64,{{ result_image }}"
                 alt="AI detection result"
                 class="result-image"
             >
 
+            <!-- Detection confidence details -->
             {% if detection_details %}
+
                 <h3>Detected Target Details</h3>
 
                 {% for detection in detection_details %}
+
                     <p>
                         {{ detection.class_name }} —
                         Confidence: {{ detection.confidence }}%
                     </p>
+
                 {% endfor %}
+
             {% else %}
+
                 <p>No target was detected in this image.</p>
+
             {% endif %}
 
         </section>
@@ -156,6 +174,8 @@
     </footer>
 
     <!-- Connect the JavaScript file -->
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+   <!-- Load the JavaScript from the public static directory -->
+<script src="/static/js/script.js"></script>
+
 </body>
 </html>
