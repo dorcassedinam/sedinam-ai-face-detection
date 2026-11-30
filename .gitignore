@@ -1,3 +1,4 @@
+
 # Python virtual environment
 venv/
 __pycache__/
@@ -28,3 +29,10 @@ web_app/static/uploads/*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Hugging Face local folders
+huggingface_backend/
+sedinam-ai-face-detection/
+
+# ONNX model hosted on Hugging Face
+web_app/models/sedinam_best.onnx
