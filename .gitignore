@@ -1,0 +1,30 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Dataset files and private face images
+Face_dataset/
+face_dataset_complete/
+face_dataset_complete.zip
+download_test/
+multiple_box_previews/
+face_recognition_dataset.ndjson
+failed_downloads.txt
+
+# Training outputs
+runs/
+yolo11n.pt
+
+# Uploaded images
+web_app/static/uploads/*
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db

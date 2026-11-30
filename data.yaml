@@ -1,0 +1,8 @@
+path:  C:/Users/dorca/Face_Recognition_Project/face_dataset_complete
+train: images/train
+val: images/val
+test: images/test
+
+nc: 1
+names:
+  0: 'Sedinam'
